@@ -23,6 +23,9 @@ display:
 font:
 - https://github.com/trip5/Matrix-Fonts/blob/main/8-series/MatrixLight8x6.bdf
 
+tools:
+- https://notisrac.github.io/FileToCArray/
+
 commands: 
 - pio run --target upload
 - pio device monitor

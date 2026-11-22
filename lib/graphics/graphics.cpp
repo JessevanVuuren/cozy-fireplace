@@ -56,6 +56,10 @@ void Graphics::square(Vec2 start, Vec2 stop, Color color) {
     }
 }
 
+void Graphics::draw_object(const Object &ob) {
+    ob.draw(_set_pixel);
+}
+
 void Graphics::draw_objects() {
     for (const Object *ob : _objects) {
         ob->draw(_set_pixel);

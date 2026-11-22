@@ -67,7 +67,7 @@ Color &Color::to_sRGB() {
     return *this;
 }
 
-Color Color::to_RGB(ColorHSV hsv) {
+Color Color::HSV_to_RGB(ColorHSV hsv) {
     float c = hsv.value * hsv.saturation;
     float h = hsv.hue / 60.0f;
     float x = c * (1.0f - fabsf(fmodf(h, 2.0f) - 1.0f));
@@ -78,7 +78,7 @@ Color Color::to_RGB(ColorHSV hsv) {
     return color + m;
 }
 
-Color Color::to_RGB(ColorHSL hsl) {
+Color Color::HSL_to_RGB(ColorHSL hsl) {
 
     float c = (1.0f - fabsf(2.0f * hsl.lightness - 1.0f)) * hsl.saturation;
     float h = hsl.hue / 60.0f;
@@ -88,6 +88,15 @@ Color Color::to_RGB(ColorHSL hsl) {
     Color color = _hsl_hsv_to_rgb(h, c, x);
 
     return color + m;
+}
+
+Color Color::HEX_to_RGB(uint hex) {
+
+    float r = ((hex >> 24) & 0xFF) / 255.0;
+    float g = ((hex >> 16) & 0xFF) / 255.0;
+    float b = ((hex >> 8) & 0xFF) / 255.0;
+
+    return Color(r, g, b);
 }
 
 Color Color::_hsl_hsv_to_rgb(float h, float c, float x) {

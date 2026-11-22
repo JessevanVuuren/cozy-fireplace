@@ -34,7 +34,8 @@ class Object {
 
 class Bitmap : public Object {
   public:
-    Bitmap(Vec2 center, int width, int height);
+    Bitmap(Vec2 center, int width, int height, Color color);
+    Bitmap(Vec2 start, Vec2 stop, Color color);
     ~Bitmap() { delete[] _data; };
 
     void draw(setPixelFunc set_pixel) const override;

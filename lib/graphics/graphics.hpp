@@ -32,6 +32,8 @@ class Graphics {
     void square(Vec2 start, Vec2 end, Color color);
 
     void draw_objects();
+    void draw_object(const Object &ob);
+    
     void add_object(Object &ob);
 
   private:

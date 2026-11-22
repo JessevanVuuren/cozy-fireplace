@@ -40,10 +40,12 @@ class Color {
     Color &to_16bit();
     Color &to_18bit();
 
+    
     const char *to_string() const;
-
-    static Color to_RGB(ColorHSV hsv);
-    static Color to_RGB(ColorHSL hsl);
+    
+    static Color HEX_to_RGB(uint hex);
+    static Color HSV_to_RGB(ColorHSV hsv);
+    static Color HSL_to_RGB(ColorHSL hsl);
 
     Color operator+(const Color &c) const;
     Color operator-(const Color &c) const;

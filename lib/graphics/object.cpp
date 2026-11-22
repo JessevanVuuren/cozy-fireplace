@@ -45,8 +45,12 @@ void Circle::draw(setPixelFunc set_pixel) const {
     }
 }
 
-Bitmap::Bitmap(Vec2 center, int width, int height) : Object(center, Color::Black), _width(width), _height(height) {
-    _data = new Color[width * height];
+Bitmap::Bitmap(Vec2 center, int width, int height, Color color) : Object(center, color), _width(width), _height(height) {
+    _data = new Color[_width * _height];
+}
+
+Bitmap::Bitmap(Vec2 start, Vec2 stop, Color color) : Object((start + stop) / 2.0f, color), _width(stop.x - start.x), _height(stop.y - start.y) {
+    _data = new Color[_width * _height];
 }
 
 void Bitmap::set_pixel(int x, int y, const Color &c) {

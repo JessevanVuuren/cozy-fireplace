@@ -44,6 +44,7 @@
 #define SSD1351_ZERO 0
 #define SSD1351_WIDTH 128  // 128 pixels in total
 #define SSD1351_HEIGHT 128 // 128 pixels in total
+#define SSD1351_MAX_CONTRAST 0b1111
 
 #define SSD1351_PIXELS (SSD1351_HEIGHT * SSD1351_WIDTH)
 

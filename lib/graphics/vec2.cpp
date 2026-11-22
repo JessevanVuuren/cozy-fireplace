@@ -1,11 +1,9 @@
 #include "vec2.hpp"
 
-Vec2::Vec2(float x, float y) : x(x), y(y) {}
+Vec2::Vec2() : x(0), y(0) {}
 
-Vec2::Vec2() {
-    x = 0.0f;
-    y = 0.0f;
-}
+Vec2::Vec2(float v) : x(v), y(v) {}
+Vec2::Vec2(float x, float y) : x(x), y(y) {}
 
 void Vec2::print() const {
     Serial.print("X: ");
@@ -85,6 +83,10 @@ Vec2 Vec2::operator*(const float v) const {
 
 Vec2 Vec2::operator/(const float v) const {
     return Vec2(x / v, y / v);
+}
+
+Vec2 operator/(float v, const Vec2 &o) {
+    return Vec2(v / o.x, v / o.y);
 }
 
 Vec2 &Vec2::operator+=(const Vec2 &c) {
