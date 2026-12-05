@@ -7,3 +7,5 @@
 .cache
 .vscode
 .env
+
+test/

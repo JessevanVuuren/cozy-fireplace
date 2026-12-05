@@ -56,6 +56,7 @@ Bitmap::Bitmap(Vec2 start, Vec2 stop, Color color) : Object((start + stop) / 2.0
 void Bitmap::set_pixel(int x, int y, const Color &c) {
     if (_check_box(x, y)) {
         _data[y * _width + x] = c;
+        return;
     }
     Serial.println("WARNING: x out of bounce");
 }

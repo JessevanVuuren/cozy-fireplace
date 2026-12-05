@@ -49,12 +49,15 @@ void SSD1351::create_buffer() {
 }
 
 int SSD1351::_get_buffer_size() {
+
     switch (_color_bit) {
     case ColorLevel::BIT_16:
         return SSD1351_PIXELS * 2;
     case ColorLevel::BIT_18:
         return SSD1351_PIXELS * 3;
     }
+
+    return 0;
 }
 
 void SSD1351::init_gpio_pins() {
@@ -134,13 +137,30 @@ void SSD1351::set_pixel(int x, int y, float r, float g, float b) {
 }
 
 uint32_t SSD1351::get_pixel(int x, int y) const {
-    int index = y * SSD1351_HEIGHT + x;
-    int offset = index * 2;
+    int index = (127 - y) * SSD1351_HEIGHT + (127 - x);
+    int color;
 
-    int color_1 = _buffer[offset + 0];
-    int color_2 = _buffer[offset + 1];
+    switch (_color_bit) {
+    case ColorLevel::BIT_16: {
+        int offset = index * 2;
 
-    return (color_1 << 8) | color_2;
+        int red_green = _buffer[offset + 0];
+        int green_blue = _buffer[offset + 1];
+
+        color = (red_green << 8) | green_blue;
+    } break;
+    case ColorLevel::BIT_18: {
+        int offset = index * 3;
+
+        int r = _buffer[offset + 0];
+        int g = _buffer[offset + 1];
+        int b = _buffer[offset + 2];
+
+        color = (r << 12) | (g << 6) | b;
+    } break;
+    }
+
+    return color;
 }
 
 void SSD1351::write_regi(int reg) {

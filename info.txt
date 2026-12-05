@@ -1,0 +1,14 @@
+ESP32 Information:
+Internal Total Heap  371796, Internal Used Heap  113712, Internal Free Heap  258084
+Sketch Size  313312, Free Sketch Space  1310720
+SPIRam Total heap  0, SPIRam Free Heap  0
+Chip Model ESP32-D0WD-V3, ChipRevision  3, Cpu Freq  240, SDK Version v4.4.7-dirty
+Flash Size  4194304, Flash Speed  40000000
+
+
+ESP32 Information:
+Internal Total Heap  371764, Internal Used Heap  128196, Internal Free Heap  243568
+Sketch Size  313312, Free Sketch Space  1310720
+SPIRam Total heap  0, SPIRam Free Heap  0
+Chip Model ESP32-D0WD-V3, ChipRevision  3, Cpu Freq  240, SDK Version v4.4.7-dirty
+Flash Size  4194304, Flash Speed  40000000

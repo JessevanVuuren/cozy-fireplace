@@ -30,8 +30,16 @@ Vec2 full = Vec2(WIDTH, HEIGHT);
 Vec2 over_full = 1.0f / Vec2(WIDTH, HEIGHT);
 
 SSD1351 driver(OLED_CS, OLED_DC, OLED_RST, CLOCK_SPEED, ColorLevel::BIT_18);
-Graphics canvas(WIDTH, HEIGHT, [](int x, int y, Color c) {
-    driver.set_pixel(x, y, c.red, c.green, c.blue);
+
+Graphics canvas(WIDTH, HEIGHT, [](int x, int y, Color src) {
+    Color out = src;
+
+    if (src.alpha < 1.0f) {
+        Color dst = Color::BIT18_to_RGB(driver.get_pixel(x, y));
+        out = Color::alpha_compositing(src, dst);
+    }
+
+    driver.set_pixel(x, y, out.red, out.green, out.blue);
 });
 
 Preferences storage;
@@ -78,6 +86,8 @@ float parabolic(float step, float max, float power) {
     return powf(4.0f * x * (1.0f - x), power);
 }
 
+Bitmap dice = dice_transparent_test(half);
+
 void setup() {
     pinMode(FEED_BUTTON, INPUT_PULLDOWN);
     Serial.begin(115200);
@@ -90,10 +100,6 @@ void setup() {
     SPRINT_V("Contrast: ", contrast_level);
     driver.set_contrast(contrast_level);
 
-    for (size_t i = 0; i < 7; i++) {
-        SPRINT(feed_level.get_pixel(i, 0)->to_string());
-    }
-
     for (int x = 0; x < WIDTH - side_padding * 2; x++) {
         fire_cone[x] = parabolic(x, WIDTH - 1, cone_strength);
     }
@@ -102,8 +108,6 @@ void setup() {
         ColorHSL color = ColorHSL{x / 4.0f, 1.0f, fminf(200, x * 2) / 255.0f};
         fire_colors[x] = Color::HSL_to_RGB(color);
     }
-
-    driver.render();
 }
 
 inline int surrounding_fire_level(const uint8_t *grid, int x, int y) {
@@ -116,56 +120,62 @@ inline int surrounding_fire_level(const uint8_t *grid, int x, int y) {
 }
 
 void loop() {
-
     ulong now = micros();
     ulong dt = now - previous_time;
     previous_time = now;
 
-    for (int x = side_padding; x < WIDTH - side_padding; x++) {
-        float heat = 0.0f;
-        for (const NoiseLayer &layer : layers) {
-            Vec2 norm = Vec2(x, layer.step) / Vec2(WIDTH, HEIGHT);
-            Vec2 size = norm * layer.scale;
+    canvas.fill(Color(1.0f));
 
-            uint8_t value = (noise_2D(size, permutation) + 1.0f) * 127.5f;
-            heat += value * layer.strength;
-        }
+    Vec2 pos = dice.get_center();
+    dice.set_center(Vec2(pos.x, half.y + sin(now * 0.000001f) * (HEIGHT * 0.2)));
 
-        fire_grid[(HEIGHT - 1) * WIDTH + x] = heat * fire_cone[x];
-    }
+    canvas.draw_object(dice);
 
-    for (int y = 0; y < HEIGHT; y++) {
-        int dy = y * WIDTH;
-        for (int x = 0; x < WIDTH; x++) {
-            uint8_t heat_index = fire_grid[dy + x];
-            if (heat_index) {
-                Color c = fire_colors[heat_index];
-                driver.set_pixel(x, y, c.red, c.green, c.blue);
-            }
-        }
-    }
+    // for (int x = side_padding; x < WIDTH - side_padding; x++) {
+    //     float heat = 0.0f;
+    //     for (const NoiseLayer &layer : layers) {
+    //         Vec2 norm = Vec2(x, layer.step) / Vec2(WIDTH, HEIGHT);
+    //         Vec2 size = norm * layer.scale;
 
-    for (int y = 0; y < HEIGHT - 1; y++) {
-        int dy = y * WIDTH;
-        for (int x = 0; x < WIDTH; x++) {
-            int heat = surrounding_fire_level(fire_grid, x, y);
-            fire_grid[dy + x] = heat * over_fall_off;
-        }
-    }
+    //         uint8_t value = (noise_2D(size, permutation) + 1.0f) * 127.5f;
+    //         heat += value * layer.strength;
+    //     }
 
-    for (int y = 0; y < HEIGHT; y++) {
-        int dy = y * WIDTH;
-        for (int x = 0; x < WIDTH; x++) {
-            uint8_t heat_index = fire_grid[dy + x];
-            if (heat_index) {
-                Color c = fire_colors[heat_index];
-                driver.set_pixel(x, y, c.red, c.green, c.blue);
-            }
-        }
-    }
+    //     fire_grid[(HEIGHT - 1) * WIDTH + x] = heat * fire_cone[x];
+    // }
 
-    for (NoiseLayer &layer : layers)
-        layer.step += layer.speed;
+    // for (int y = 0; y < HEIGHT; y++) {
+    //     int dy = y * WIDTH;
+    //     for (int x = 0; x < WIDTH; x++) {
+    //         uint8_t heat_index = fire_grid[dy + x];
+    //         if (heat_index) {
+    //             Color c = fire_colors[heat_index];
+    //             driver.set_pixel(x, y, c.red, c.green, c.blue);
+    //         }
+    //     }
+    // }
+
+    // for (int y = 0; y < HEIGHT - 1; y++) {
+    //     int dy = y * WIDTH;
+    //     for (int x = 0; x < WIDTH; x++) {
+    //         int heat = surrounding_fire_level(fire_grid, x, y);
+    //         fire_grid[dy + x] = heat * over_fall_off;
+    //     }
+    // }
+
+    // for (int y = 0; y < HEIGHT; y++) {
+    //     int dy = y * WIDTH;
+    //     for (int x = 0; x < WIDTH; x++) {
+    //         uint8_t heat_index = fire_grid[dy + x];
+    //         if (heat_index) {
+    //             Color c = fire_colors[heat_index];
+    //             driver.set_pixel(x, y, c.red, c.green, c.blue);
+    //         }
+    //     }
+    // }
+
+    // for (NoiseLayer &layer : layers)
+    //     layer.step += layer.speed;
 
     if (digitalRead(FEED_BUTTON)) {
 
@@ -196,9 +206,7 @@ void loop() {
         menu_timer = 0;
     }
 
-    canvas.draw_object(feed_level);
-
     driver.render();
 
-    // SPRINT("FPS: ", MICRO_IN_SEC / (micros() - now));
+    // // SPRINT("FPS: ", MICRO_IN_SEC / (micros() - now));
 }

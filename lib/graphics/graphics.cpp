@@ -7,7 +7,7 @@ Graphics::Graphics(int width, int height, setPixelFunc set_pixel) : _width(width
 void Graphics::fill(Color color) {
     for (size_t y = 0; y < _height; y++) {
         for (size_t x = 0; x < _width; x++) {
-            set_pixel(x, y, color);
+            _set_pixel(x, y, color);
         }
     }
 }

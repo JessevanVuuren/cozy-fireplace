@@ -11,7 +11,7 @@
 ## Links
 
 board:
-- https://docs.espressif.com/projects/esp-idf/en/v5.1/esp32/_images/
+- 
 
 libs:
 - https://github.com/Gecko05/SSD1351-Driver-Library/blob/master/src/ssd1351.h

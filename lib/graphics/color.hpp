@@ -23,10 +23,12 @@ class Color {
     float red;
     float green;
     float blue;
+    float alpha;
 
     Color();
     Color(float value);
     Color(float red, float green, float blue);
+    Color(float red, float green, float blue, float alpha);
 
     static const Color Red;
     static const Color Green;
@@ -40,10 +42,10 @@ class Color {
     Color &to_16bit();
     Color &to_18bit();
 
-    
     const char *to_string() const;
-    
+
     static Color HEX_to_RGB(uint hex);
+    static Color BIT18_to_RGB(uint hex);
     static Color HSV_to_RGB(ColorHSV hsv);
     static Color HSL_to_RGB(ColorHSL hsl);
 
@@ -69,6 +71,8 @@ class Color {
 
     Color pow(float exponent);
     void inplace_pow(float exponent);
+
+    static Color alpha_compositing(const Color &a, const Color &b);
 
   private:
     float _convert_sRGB(float value) const;
