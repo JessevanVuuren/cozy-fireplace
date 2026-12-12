@@ -32,14 +32,15 @@ Vec2 over_full = 1.0f / Vec2(WIDTH, HEIGHT);
 SSD1351 driver(OLED_CS, OLED_DC, OLED_RST, CLOCK_SPEED, ColorLevel::BIT_18);
 
 Graphics canvas(WIDTH, HEIGHT, [](int x, int y, Color src) {
-    Color out = src;
+    driver.set_pixel(x, y, src.red, src.green, src.blue);
+    // Color out = src;
 
-    if (src.alpha < 1.0f) {
-        Color dst = Color::BIT18_to_RGB(driver.get_pixel(x, y));
-        out = Color::alpha_compositing(src, dst);
-    }
+    // if (src.alpha < 1.0f) {
+    //     Color dst = Color::BIT18_to_RGB(driver.get_pixel(x, y));
+    //     out = Color::alpha_compositing(src, dst);
+    // }
 
-    driver.set_pixel(x, y, out.red, out.green, out.blue);
+    // driver.set_pixel(x, y, out.red, out.green, out.blue);
 });
 
 Preferences storage;
@@ -79,35 +80,35 @@ Bitmap contrast = Bitmap(
     Vec2(WIDTH, HEIGHT / 2 + HEIGHT * 0.1),
     Color::Black);
 
-Bitmap feed_level = firewood_bitmap(half);
+// Bitmap feed_level = firewood_bitmap(half);
 
 float parabolic(float step, float max, float power) {
     float x = step / max;
     return powf(4.0f * x * (1.0f - x), power);
 }
 
-Bitmap dice = dice_transparent_test(half);
+// Bitmap dice = dice_transparent_test(half);
 
 void setup() {
     pinMode(FEED_BUTTON, INPUT_PULLDOWN);
     Serial.begin(115200);
     driver.start();
 
-    permutation = make_permutation();
+    // permutation = make_permutation();
 
-    storage.begin("local");
-    contrast_level = storage.getFloat("contrast", 0.0f);
-    SPRINT_V("Contrast: ", contrast_level);
-    driver.set_contrast(contrast_level);
+    // storage.begin("local");
+    // contrast_level = storage.getFloat("contrast", 0.0f);
+    // SPRINT_V("Contrast: ", contrast_level);
+    // driver.set_contrast(contrast_level);
 
-    for (int x = 0; x < WIDTH - side_padding * 2; x++) {
-        fire_cone[x] = parabolic(x, WIDTH - 1, cone_strength);
-    }
+    // for (int x = 0; x < WIDTH - side_padding * 2; x++) {
+    //     fire_cone[x] = parabolic(x, WIDTH - 1, cone_strength);
+    // }
 
-    for (int x = 0; x < 256; x++) {
-        ColorHSL color = ColorHSL{x / 4.0f, 1.0f, fminf(200, x * 2) / 255.0f};
-        fire_colors[x] = Color::HSL_to_RGB(color);
-    }
+    // for (int x = 0; x < 256; x++) {
+    //     ColorHSL color = ColorHSL{x / 4.0f, 1.0f, fminf(200, x * 2) / 255.0f};
+    //     fire_colors[x] = Color::HSL_to_RGB(color);
+    // }
 }
 
 inline int surrounding_fire_level(const uint8_t *grid, int x, int y) {
@@ -126,10 +127,10 @@ void loop() {
 
     canvas.fill(Color(1.0f));
 
-    Vec2 pos = dice.get_center();
-    dice.set_center(Vec2(pos.x, half.y + sin(now * 0.000001f) * (HEIGHT * 0.2)));
+    // Vec2 pos = dice.get_center();
+    // dice.set_center(Vec2(pos.x, half.y + sin(now * 0.000001f) * (HEIGHT * 0.2)));
 
-    canvas.draw_object(dice);
+    // canvas.draw_object(dice);
 
     // for (int x = side_padding; x < WIDTH - side_padding; x++) {
     //     float heat = 0.0f;
@@ -177,34 +178,34 @@ void loop() {
     // for (NoiseLayer &layer : layers)
     //     layer.step += layer.speed;
 
-    if (digitalRead(FEED_BUTTON)) {
+    // if (digitalRead(FEED_BUTTON)) {
 
-        if (menu_timer == 0) {
-            menu_timer = micros() + MICRO_IN_SEC * 2;
-            button_was_pressed = true;
-        }
+    //     if (menu_timer == 0) {
+    //         menu_timer = micros() + MICRO_IN_SEC * 2;
+    //         button_was_pressed = true;
+    //     }
 
-        if (micros() > menu_timer) {
-            contrast_level += dt * SEC_IN_MICRO;
-            if (contrast_level > SSD1351_MAX_CONTRAST)
-                contrast_level = 0.0f;
+    //     if (micros() > menu_timer) {
+    //         contrast_level += dt * SEC_IN_MICRO;
+    //         if (contrast_level > SSD1351_MAX_CONTRAST)
+    //             contrast_level = 0.0f;
 
-            driver.set_contrast(contrast_level);
+    //         driver.set_contrast(contrast_level);
 
-            char text_buf[32];
-            snprintf(text_buf, sizeof(text_buf), "Contrast %d", (int)contrast_level);
+    //         char text_buf[32];
+    //         snprintf(text_buf, sizeof(text_buf), "Contrast %d", (int)contrast_level);
 
-            canvas.draw_object(contrast);
-            canvas.set_text(contrast_text, Color::White, text_buf);
-        }
-    } else {
-        if (button_was_pressed) {
-            storage.putFloat("contrast", contrast_level);
-            SPRINT_V("save contrast: ", contrast_level);
-            button_was_pressed = false;
-        }
-        menu_timer = 0;
-    }
+    //         canvas.draw_object(contrast);
+    //         canvas.set_text(contrast_text, Color::White, text_buf);
+    //     }
+    // } else {
+    //     if (button_was_pressed) {
+    //         storage.putFloat("contrast", contrast_level);
+    //         SPRINT_V("save contrast: ", contrast_level);
+    //         button_was_pressed = false;
+    //     }
+    //     menu_timer = 0;
+    // }
 
     driver.render();
 
