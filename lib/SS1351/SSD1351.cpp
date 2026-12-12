@@ -55,6 +55,8 @@ int SSD1351::_get_buffer_size() {
     case ColorLevel::BIT_18:
         return SSD1351_PIXELS * 3;
     }
+
+    return 0;
 }
 
 void SSD1351::init_gpio_pins() {

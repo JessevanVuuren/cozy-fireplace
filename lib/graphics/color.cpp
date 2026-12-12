@@ -90,7 +90,7 @@ Color Color::HSL_to_RGB(ColorHSL hsl) {
     return color + m;
 }
 
-Color Color::HEX_to_RGB(uint hex) {
+Color Color::HEX_to_RGB(uint32_t hex) {
 
     float r = ((hex >> 24) & 0xFF) / 255.0;
     float g = ((hex >> 16) & 0xFF) / 255.0;

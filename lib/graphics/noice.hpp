@@ -46,10 +46,6 @@ float fade_curve(float t) {
     return ((6 * t - 15) * t + 10) * t * t * t;
 }
 
-float lerp(float t, float a1, float a2) {
-    return a1 + t * (a2 - a1);
-}
-
 float dot_product(Vec2 p, Vec2 p2) {
     return p.x * p2.x + p.y * p2.y;
 }

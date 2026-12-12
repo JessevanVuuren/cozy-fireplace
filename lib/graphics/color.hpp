@@ -4,6 +4,7 @@
 #include <cmath>
 #include <cstdint>
 #include <string>
+#include <stdint.h>
 
 typedef struct {
     float hue;
@@ -43,7 +44,7 @@ class Color {
     
     const char *to_string() const;
     
-    static Color HEX_to_RGB(uint hex);
+    static Color HEX_to_RGB(uint32_t hex);
     static Color HSV_to_RGB(ColorHSV hsv);
     static Color HSL_to_RGB(ColorHSL hsl);
 
