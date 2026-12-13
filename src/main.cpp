@@ -86,8 +86,6 @@ float parabolic(float step, float max, float power) {
     return powf(4.0f * x * (1.0f - x), power);
 }
 
-Bitmap dice = dice_transparent_test(half);
-
 void setup() {
     pinMode(FEED_BUTTON, INPUT_PULLDOWN);
     Serial.begin(115200);
@@ -123,9 +121,6 @@ void loop() {
     ulong now = micros();
     ulong dt = now - previous_time;
     previous_time = now;
-
-    Vec2 pos = dice.get_center();
-    dice.set_center(Vec2(pos.x, half.y + sin(now * 0.000001f) * (HEIGHT * 0.2)));
 
     for (int x = side_padding; x < WIDTH - side_padding; x++) {
         float heat = 0.0f;
@@ -173,6 +168,8 @@ void loop() {
     for (NoiseLayer &layer : layers)
         layer.step += layer.speed;
 
+    canvas.draw_object(feed_level);
+
     if (digitalRead(FEED_BUTTON)) {
 
         if (menu_timer == 0) {
@@ -202,8 +199,6 @@ void loop() {
         menu_timer = 0;
     }
 
-    canvas.draw_object(dice);
-    
     driver.render();
 
     SPRINT_V("FPS: ", MICRO_IN_SEC / (micros() - now));
