@@ -51,10 +51,10 @@ void SSD1351::create_buffer() {
 int SSD1351::_get_buffer_size() {
 
     switch (_color_bit) {
-    case ColorLevel::BIT_16:
-        return SSD1351_PIXELS * 2;
-    case ColorLevel::BIT_18:
-        return SSD1351_PIXELS * 3;
+        case ColorLevel::BIT_16:
+            return SSD1351_PIXELS * 2;
+        case ColorLevel::BIT_18:
+            return SSD1351_PIXELS * 3;
     }
 
     return 0;
@@ -114,50 +114,50 @@ void SSD1351::set_pixel(int x, int y, float r, float g, float b) {
     int index = (127 - y) * SSD1351_HEIGHT + (127 - x);
 
     switch (_color_bit) {
-    case ColorLevel::BIT_16: {
-        int offset = index * 2;
+        case ColorLevel::BIT_16: {
+            int offset = index * 2;
 
-        int r1 = int(r * 31) & 0x1F;
-        int g1 = int(g * 63) & 0x3F;
-        int b1 = int(b * 31) & 0x1F;
+            int r1 = int(r * 31) & 0x1F;
+            int g1 = int(g * 63) & 0x3F;
+            int b1 = int(b * 31) & 0x1F;
 
-        int color = (r1 << 11) | (g1 << 5) | b1;
+            int color = (r1 << 11) | (g1 << 5) | b1;
 
-        _buffer[offset + 0] = color >> 8;
-        _buffer[offset + 1] = color & 0xFF;
-    } break;
-    case ColorLevel::BIT_18: {
-        int offset = index * 3;
+            _buffer[offset + 0] = color >> 8;
+            _buffer[offset + 1] = color & 0xFF;
+        } break;
+        case ColorLevel::BIT_18: {
+            int offset = index * 3;
 
-        _buffer[offset + 0] = int(r * 63) & 0x3F;
-        _buffer[offset + 1] = int(g * 63) & 0x3F;
-        _buffer[offset + 2] = int(b * 63) & 0x3F;
-    } break;
+            _buffer[offset + 0] = int(r * 63) & 0x3F;
+            _buffer[offset + 1] = int(g * 63) & 0x3F;
+            _buffer[offset + 2] = int(b * 63) & 0x3F;
+        } break;
     }
 }
 
 uint32_t SSD1351::get_pixel(int x, int y) const {
     int index = (127 - y) * SSD1351_HEIGHT + (127 - x);
-    int color;
+    int color = {0};
 
     switch (_color_bit) {
-    case ColorLevel::BIT_16: {
-        int offset = index * 2;
+        case ColorLevel::BIT_16: {
+            int offset = index * 2;
 
-        int red_green = _buffer[offset + 0];
-        int green_blue = _buffer[offset + 1];
+            int red_green = _buffer[offset + 0];
+            int green_blue = _buffer[offset + 1];
 
-        color = (red_green << 8) | green_blue;
-    } break;
-    case ColorLevel::BIT_18: {
-        int offset = index * 3;
+            color = (red_green << 8) | green_blue;
+        } break;
+        case ColorLevel::BIT_18: {
+            int offset = index * 3;
 
-        int r = _buffer[offset + 0];
-        int g = _buffer[offset + 1];
-        int b = _buffer[offset + 2];
+            int r = _buffer[offset + 0];
+            int g = _buffer[offset + 1];
+            int b = _buffer[offset + 2];
 
-        color = (r << 12) | (g << 6) | b;
-    } break;
+            color = (r << 12) | (g << 6) | b;
+        } break;
     }
 
     return color;
@@ -215,12 +215,12 @@ void SSD1351::init_oled_regi() {
 
     write_regi(SSD1351_SET_REMAP_COLOR);
     switch (_color_bit) {
-    case ColorLevel::BIT_16: {
-        write_data(0x74);
-    } break;
-    case ColorLevel::BIT_18: {
-        write_data(0xB4);
-    } break;
+        case ColorLevel::BIT_16: {
+            write_data(0x74);
+        } break;
+        case ColorLevel::BIT_18: {
+            write_data(0xB4);
+        } break;
     }
 
     write_regi(SSD1351_START_LINE);

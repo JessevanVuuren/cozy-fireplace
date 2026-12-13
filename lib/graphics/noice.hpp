@@ -50,6 +50,10 @@ float dot_product(Vec2 p, Vec2 p2) {
     return p.x * p2.x + p.y * p2.y;
 }
 
+float lerp(float t, float a1, float a2) {
+    return a1 + t * (a2 - a1);
+}
+
 float noise_2D(Vec2 vec, int *perm_table) {
     int X = (int)floor(vec.x) & 255;
     int Y = (int)floor(vec.y) & 255;

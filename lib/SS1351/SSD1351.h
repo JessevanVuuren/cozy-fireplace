@@ -96,16 +96,16 @@ class SSD1351 {
     void render();
 
   private:
-    int _hz;
     int _cs;
     int _dc;
     int _rst;
+    int _hz;
+
+    ColorLevel _color_bit;
 
     uint8_t *_buffer;
     int _buffer_size;
     bool _owns_buffer = true;
-
-    ColorLevel _color_bit;
 
     int _get_buffer_size();
 

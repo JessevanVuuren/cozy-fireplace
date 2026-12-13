@@ -33,17 +33,16 @@ class Graphics {
 
     void draw_objects();
     void draw_object(const Object &ob);
-    
+
     void add_object(Object &ob);
 
   private:
-    setPixelFunc _set_pixel;
-
-    std::vector<Object *> _objects;
-
     int _width;
     int _height;
     int _pixels;
+
+    setPixelFunc _set_pixel;
+    std::vector<Object *> _objects;
 };
 
 #endif // GRAPHICS_H
